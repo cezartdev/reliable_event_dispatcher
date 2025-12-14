@@ -1,0 +1,8 @@
+onlyBuiltDependencies:
+  - '@nestjs/core'
+  - unrs-resolver
+
+overrides:
+  glob: ^13.0.0
+  whatwg-url: ^14.0.0
+  test-exclude: ^7.0.1 # Jest Node 24+ compatibility

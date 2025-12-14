@@ -1,0 +1,153 @@
+{
+	"$schema": "https://biomejs.dev/schemas/2.3.8/schema.json",
+	"vcs": {
+		"enabled": true,
+		"clientKind": "git",
+		"useIgnoreFile": true
+	},
+	"files": {
+		"includes": ["**", "!!**/dist"]
+	},
+	"formatter": {
+		"enabled": true,
+		"indentStyle": "tab",
+		"lineWidth": 60
+	},
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"recommended": true,
+			"correctness": {
+				"noUnusedVariables": {
+					"level": "error",
+					"options": {}
+				},
+				"noUnusedImports": {
+					"level": "error",
+					"options": {}
+				},
+				"noUnusedFunctionParameters": {
+					"level": "error",
+					"options": {}
+				}
+			},
+			"style": {
+				"noNonNullAssertion": "off",
+				"useImportType": "off",
+				"useFilenamingConvention": {
+					"level": "error",
+					"options": {
+						"filenameCases": ["kebab-case"]
+					}
+				},
+				"useNamingConvention": {
+					"level": "error",
+					"options": {
+						"strictCase": false,
+						"conventions": [
+							{
+								"selector": {
+									"kind": "variable"
+								},
+								"formats": [
+									"camelCase",
+									"PascalCase",
+									"CONSTANT_CASE"
+								]
+							},
+							{
+								"selector": {
+									"kind": "function"
+								},
+								"formats": ["PascalCase", "camelCase"]
+							},
+							{
+								"selector": {
+									"kind": "class"
+								},
+								"formats": ["PascalCase"]
+							},
+							{
+								"selector": {
+									"kind": "classGetter"
+								},
+								"formats": ["PascalCase", "camelCase"]
+							},
+							{
+								"selector": {
+									"kind": "classSetter"
+								},
+								"formats": ["PascalCase", "camelCase"]
+							},
+							{
+								"selector": {
+									"kind": "classMethod"
+								},
+								"formats": ["PascalCase", "camelCase"]
+							},
+							{
+								"selector": {
+									"kind": "classProperty"
+								},
+								"formats": [
+									"camelCase",
+									"snake_case",
+									"CONSTANT_CASE"
+								]
+							},
+							{
+								"selector": {
+									"kind": "interface"
+								},
+								"match": "I(.*)|(.*?)Error",
+								"formats": ["PascalCase"]
+							},
+							{
+								"selector": {
+									"kind": "typeMethod"
+								},
+								"formats": ["PascalCase", "camelCase"]
+							},
+							{
+								"selector": {
+									"kind": "typeAlias"
+								},
+								"match": "T(.*)|(.*?)Error",
+								"formats": ["PascalCase"]
+							},
+							{
+								"selector": {
+									"kind": "objectLiteralProperty"
+								},
+								"formats": [
+									"snake_case",
+									"camelCase",
+									"CONSTANT_CASE"
+								]
+							}
+						]
+					}
+				}
+			},
+			"suspicious": {
+				"noExplicitAny": "error"
+			}
+		}
+	},
+	"javascript": {
+		"formatter": {
+			"quoteStyle": "single"
+		},
+		"parser": {
+			"unsafeParameterDecoratorsEnabled": true
+		}
+	},
+	"assist": {
+		"enabled": true,
+		"actions": {
+			"source": {
+				"organizeImports": "on"
+			}
+		}
+	}
+}

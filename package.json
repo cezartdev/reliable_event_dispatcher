@@ -1,0 +1,91 @@
+{
+	"name": "reliable_event_dispatcher",
+	"version": "0.0.1",
+	"description": "A NestJS based microservices architecture for reliable event dispatching",
+	"author": "cezartdev",
+	"private": true,
+	"license": "MIT",
+	"scripts": {
+		"build": "turbo run build:gateway build:worker",
+		"build:gateway": "rspack build --env app=gateway",
+		"build:worker": "rspack build --env app=worker",
+		"start": "turbo run start:gateway start:worker",
+		"start:gateway": "node dist/apps/gateway/main.js",
+		"start:worker": "node dist/apps/worker/main.js",
+		"dev": "pnpm nats:start && turbo run dev:gateway dev:worker",
+		"dev:gateway": "rspack build --env app=gateway --env dev=true",
+		"dev:worker": "rspack build --env app=worker --env dev=true",
+		"nats:start": "docker start nats-dev || docker run -d --name nats-dev -p 4222:4222 -p 8222:8222 nats:latest --jetstream -m 8222",
+		"nats:stop": "docker stop nats-dev",
+		"nats:remove": "docker rm -f nats-dev",
+		"nats:logs": "docker logs -f nats-dev",
+		"docker:up": "docker-compose up --build",
+		"docker:down": "docker-compose down -v",
+		"check": "pnpm exec biome check . --write",
+		"format": "pnpm exec biome format . --write",
+		"lint": "pnpm exec biome lint . --write",
+		"reset": "find . -name 'node_modules' -type d -prune -exec rm -rf '{}' + & rm -rf pnpm-lock.yaml & rm -rf dist && pnpm i",
+		"test": "jest",
+		"test:watch": "jest --watch",
+		"test:cov": "jest --coverage",
+		"test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
+		"test:e2e": "jest --config ./apps/gateway/test/jest-e2e.json"
+	},
+	"dependencies": {
+		"@nestjs/common": "^11.0.1",
+		"@nestjs/core": "^11.0.1",
+		"@nestjs/microservices": "^11.1.9",
+		"@nestjs/platform-express": "^11.0.1",
+		"nats": "^2.29.3",
+		"reflect-metadata": "^0.2.2",
+		"rxjs": "^7.8.1"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.3.8",
+		"@nestjs/cli": "^11.0.0",
+		"@nestjs/schematics": "^11.0.0",
+		"@nestjs/testing": "^11.0.1",
+		"@rspack/cli": "^1.6.7",
+		"@rspack/core": "^1.6.7",
+		"@types/express": "^4.17.13",
+		"@types/jest": "^30.0.0",
+		"@types/node": "^22.10.7",
+		"@types/supertest": "^6.0.2",
+		"globals": "^16.0.0",
+		"jest": "^30.0.0",
+		"run-script-webpack-plugin": "^0.2.3",
+		"source-map-support": "^0.5.21",
+		"supertest": "^7.0.0",
+		"ts-jest": "^29.2.5",
+		"ts-loader": "^9.5.2",
+		"ts-node": "^10.9.2",
+		"tsconfig-paths": "^4.2.0",
+		"turbo": "^2.6.3",
+		"typescript": "^5.7.3"
+	},
+	"jest": {
+		"moduleFileExtensions": [
+			"js",
+			"json",
+			"ts"
+		],
+		"rootDir": ".",
+		"testRegex": ".*\\.spec\\.ts$",
+		"transform": {
+			"^.+\\.(t|j)s$": "ts-jest"
+		},
+		"collectCoverageFrom": [
+			"**/*.(t|j)s"
+		],
+		"coverageDirectory": "./coverage",
+		"testEnvironment": "node",
+		"roots": [
+			"<rootDir>/apps/"
+		]
+	},
+	"packageManager": "pnpm@10.25.0",
+	"engines": {
+		"node": ">=24",
+		"pnpm": ">=10"
+	}
+}

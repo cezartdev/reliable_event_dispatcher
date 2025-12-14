@@ -1,0 +1,59 @@
+services:
+  # ============================================
+  # NATS JetStream Server
+  # ============================================
+  nats:
+    container_name: nats
+    image: nats:latest
+    command: ["--jetstream", "-m", "8222"]
+    ports:
+      - "4222:4222" 
+      - "8222:8222"
+    healthcheck:
+      test: ["CMD", "nats-server", "--help"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  # ============================================
+  # Gateway (API HTTP + Producer JetStream)
+  # ============================================
+  gateway:
+    container_name: gateway
+    build:
+      context: .
+      dockerfile: Dockerfile.gateway
+      target: production
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - NATS_URL=nats://nats:4222
+    depends_on:
+      nats:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # ============================================
+  # Worker (Consumer JetStream)
+  # ============================================
+  worker:
+    container_name: worker
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+      target: production
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+      - NATS_URL=nats://nats:4222
+    depends_on:
+      nats:
+        condition: service_healthy
+      gateway:
+        condition: service_started
+    restart: unless-stopped
